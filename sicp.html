@@ -3,10 +3,10 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-01-20 Tue 21:42 -->
+<!-- 2026-12-20 Sun 18:53 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Let's Do Structure and Interpretation of Computer Programs (SICP)</title>
+<title>Let's Do Structure and Interpretation of Computer Programs (SICP) and also Software Design for Flexibility (SDF)</title>
 <meta name="author" content="jbh" />
 <meta name="generator" content="Org Mode" />
 <style type="text/css">
@@ -229,94 +229,91 @@
 </head>
 <body>
 <div id="content" class="content">
-<h1 class="title">Let's Do Structure and Interpretation of Computer Programs (SICP)</h1>
+<h1 class="title">Let's Do Structure and Interpretation of Computer Programs (SICP) and also Software Design for Flexibility (SDF)</h1>
 <div id="table-of-contents" role="doc-toc">
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9d7732d">SICP (and SDF)</a>
+<li><a href="#orgc991c87">SICP (and SDF)</a>
 <ul>
-<li><a href="#org8e1ae60">SICP in 2026</a></li>
-<li><a href="#org3827b9b">Optional lectures</a></li>
+<li><a href="#org75b337a">SICP in 2027</a></li>
+<li><a href="#org13e10c6">Optional lectures</a></li>
 </ul>
 </li>
-<li><a href="#orgbab5efc">SETUP</a>
+<li><a href="#org0c5f3e7">SETUP</a>
 <ul>
-<li><a href="#org1fb71a6">Book versions</a></li>
-<li><a href="#org81759ec">Install mit-scheme</a></li>
-<li><a href="#org0ca9191">IDE/Editor</a></li>
+<li><a href="#org57206dc">Book versions</a></li>
+<li><a href="#org319bb85">Install mit-scheme</a></li>
+<li><a href="#org73e00cb">IDE/Editor</a></li>
 </ul>
 </li>
-<li><a href="#org731f5ef">BEGIN</a>
+<li><a href="#org1389534">BEGIN</a>
 <ul>
-<li><a href="#orge3c115f">Workflow</a></li>
-<li><a href="#org919c941">SICP 1.x</a></li>
-<li><a href="#org2e72e8f">SICP 1.2.1</a></li>
-<li><a href="#org771fa71">SICP 1.2.2</a></li>
-<li><a href="#orgbbc2598">SICP 1.2.3</a></li>
-<li><a href="#org4ce5c73">SICP 1.2.4</a></li>
-<li><a href="#org892a3d8">SICP 1.2.5</a></li>
-<li><a href="#org55d64c0">SICP 1.2.6</a></li>
-<li><a href="#org1fc4ab6">SICP 1.3.1</a></li>
+<li><a href="#org978c027">Workflow</a></li>
+<li><a href="#org07b860e">SICP 1.x</a></li>
+<li><a href="#orge4f9818">SICP 1.2.1</a></li>
+<li><a href="#orgadd550a">SICP 1.2.2</a></li>
+<li><a href="#org7a63cc8">SICP 1.2.3</a></li>
+<li><a href="#orgf326e9e">Logs</a></li>
+<li><a href="#org453261e">SICP 1.2.4</a></li>
+<li><a href="#orgdf2017b">SICP 1.2.5</a></li>
+<li><a href="#orgbcad829">SICP 1.2.6</a></li>
+<li><a href="#orga20e4d6">SICP 1.3.1</a></li>
 </ul>
 </li>
-<li><a href="#orgbb2024c">SDF 0</a></li>
+<li><a href="#orge51ff2c">SDF 0</a></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org9d7732d" class="outline-2">
-<h2 id="org9d7732d">SICP (and SDF)</h2>
-<div class="outline-text-2" id="text-org9d7732d">
+<div id="outline-container-orgc991c87" class="outline-2">
+<h2 id="orgc991c87">SICP (and SDF)</h2>
+<div class="outline-text-2" id="text-orgc991c87">
 <p>
-This exists because if you ask around how to learn programming likely someone will shill this book to you due to it being a seminal CS text that's been used for decades. SICP is still relevant in the Gemini/ChatGPT and Claude AI world of development tools as we will learn all about procedural abstraction something that AI is still very poor at doing. In 2026 the current coding agents are basically replicating punch cards shitting out imperative code that is notoriously difficult to get right and ignore over 50 years of progress and here we will learn how to properly abstract all that stuff if we want to rapidly prototype using one of these tools. 
+This exists because if you ask around how to learn programming likely someone will shill this book to you due to it being a seminal CS text that's been used for decades. SICP is still relevant in the Gemini/ChatGPT and Claude AI world of development tools as we will learn all about procedural abstraction something that AI (as of Dec 2026) is still very poor at doing. SICP is lecture notes that became a book the original 6.001 course had many additional assignments to the book exercises. Some examples of these are <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/projects/">here</a> and <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/psets/index.html">here</a>.
 </p>
 
 <p>
-Even the workflow of old school lisp is similar to what they're doing now with Claude AI where tests are done as you write the code and do not persist in the codebase.
-</p>
-
-<p>
-SICP is lecture notes that became a book the original 6.001 course had many additional assignments to the book exercises. Some examples of these are <a href="https://ocw.mit.edu/courses/6-001-structure-and-interpretation-of-computer-programs-spring-2005/pages/projects/">here</a> and <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/psets/index.html">here</a>. Instead of doing those old 6.001 assignments I'm going to do the 2025 <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/assignments.html">assignments</a> from Sussman's 6.945 <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/index.html">course</a> and new book <i>Software Design for Flexibility</i> (SDF) where many of those assignments point to chapters in SICP.
+Instead of doing those old 6.001 assignments I'm going to do the 2026 <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/assignments.html">assignments</a> from Sussman's 6.945 <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/index.html">course</a> and new book <i>Software Design for Flexibility</i> (SDF) where many of those assignments point to chapters in SICP.
 </p>
 
 <p>
 SDF teaches the exact opposite of current day software engineering showing how in nature complex systems are designed for flexibility so new abilities can be effortlessly added without needing to do any kind of rewriting of the existing system. This is exactly what you would want if using some AI to generate code. 
 </p>
 </div>
-<div id="outline-container-org8e1ae60" class="outline-3">
-<h3 id="org8e1ae60">SICP in 2026</h3>
-<div class="outline-text-3" id="text-org8e1ae60">
+<div id="outline-container-org75b337a" class="outline-3">
+<h3 id="org75b337a">SICP in 2027</h3>
+<div class="outline-text-3" id="text-org75b337a">
 <p>
 This is still the best book for learning the abstract art of programming. MIT taught some form of this book in their 6.001 course from 1980 until 2007 and I think still offers <a href="https://web.mit.edu/6.001/6.037/">a condensed version</a> in 6.037 (now 6.9550). UC Berkeley teaches a <a href="https://cs61a.org/">Python</a> derivative of the book and there is an authorized <a href="https://sourceacademy.org/sicpjs">JavaScript</a> 2022 version taught at the National University of Singapore but the authors have had to make significant <a href="https://sicp.sourceacademy.org/chapters/prefaces03.html">changes</a> in chapter 4 because of the limitations of JavaScript.
 </p>
 </div>
 </div>
-<div id="outline-container-org3827b9b" class="outline-3">
-<h3 id="org3827b9b">Optional lectures</h3>
-<div class="outline-text-3" id="text-org3827b9b">
+<div id="outline-container-org13e10c6" class="outline-3">
+<h3 id="org13e10c6">Optional lectures</h3>
+<div class="outline-text-3" id="text-org13e10c6">
 <p>
 There is lectures from 1986 <a href="https://www.youtube.com/playlist?list=PLE18841CABEA24090">here</a> and if you search YouTube many more recent lectures from Berkeley and countless hackathons or compsci reading groups have videos on working through the book. 
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgbab5efc" class="outline-2">
-<h2 id="orgbab5efc">SETUP</h2>
-<div class="outline-text-2" id="text-orgbab5efc">
+<div id="outline-container-org0c5f3e7" class="outline-2">
+<h2 id="org0c5f3e7">SETUP</h2>
+<div class="outline-text-2" id="text-org0c5f3e7">
 </div>
-<div id="outline-container-org1fb71a6" class="outline-3">
-<h3 id="org1fb71a6">Book versions</h3>
-<div class="outline-text-3" id="text-org1fb71a6">
+<div id="outline-container-org57206dc" class="outline-3">
+<h3 id="org57206dc">Book versions</h3>
+<div class="outline-text-3" id="text-org57206dc">
 <p>
 I'm using the official <a href="https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/6515/sicp.zip/index.html">online version</a> and one of unofficial <a href="https://web.mit.edu/6.001/6.037/sicp.pdf">PDFs</a> floating around to see the figures which can sometimes be impossible to read in the online html version. There's also an <a href="https://www.neilvandyke.org/sicp-texi/%20">info version</a> you can run in the terminal or in another emacs window. Remember those are unofficial so there could be extra errata introduced.
 </p>
 </div>
 </div>
-<div id="outline-container-org81759ec" class="outline-3">
-<h3 id="org81759ec">Install mit-scheme</h3>
-<div class="outline-text-3" id="text-org81759ec">
+<div id="outline-container-org319bb85" class="outline-3">
+<h3 id="org319bb85">Install mit-scheme</h3>
+<div class="outline-text-3" id="text-org319bb85">
 <p>
-To do the book read the <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/dont-panic/">setup instructions</a> from Sussman's grad course and only use <a href="https://www.gnu.org/software/mit-scheme/">mit-scheme</a> or you may have problems in later chapters when we need to use the picture language or mutable lists. 
+To do the book read the <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/dont-panic/">setup instructions</a> from Sussman's 2025 grad course and only use <a href="https://www.gnu.org/software/mit-scheme/">mit-scheme</a> or you may have problems in later chapters when we need to use the picture language or mutable lists. 
 </p>
 
 <p>
@@ -324,9 +321,9 @@ If you have an M-series chip Mac then <a href="https://mac.getutm.app/">UTM app<
 </p>
 </div>
 </div>
-<div id="outline-container-org0ca9191" class="outline-3">
-<h3 id="org0ca9191">IDE/Editor</h3>
-<div class="outline-text-3" id="text-org0ca9191">
+<div id="outline-container-org73e00cb" class="outline-3">
+<h3 id="org73e00cb">IDE/Editor</h3>
+<div class="outline-text-3" id="text-org73e00cb">
 <p>
 You can type code into any text editor, save as filename.scm, run mit-scheme, and load your file in the REPL (load "filename.scm"). Any modern IDE can be scripted with a bunch of hooks to do this.
 </p>
@@ -368,9 +365,9 @@ Commands:
 </div>
 </div>
 </div>
-<div id="outline-container-org731f5ef" class="outline-2">
-<h2 id="org731f5ef">BEGIN</h2>
-<div class="outline-text-2" id="text-org731f5ef">
+<div id="outline-container-org1389534" class="outline-2">
+<h2 id="org1389534">BEGIN</h2>
+<div class="outline-text-2" id="text-org1389534">
 <p>
 Assuming you downloaded Sussman's <a href="http://web.mit.edu/6.945/dont-panic/.edwin">edwin config</a> and saved it as ".edwin" in your home directory or whatever directory you're running mit-scheme type the following:
 </p>
@@ -410,9 +407,9 @@ A new blank editor buffer will open. Now let's get a split-screen, if you want y
 Now you are ready to write SICP exercises.
 </p>
 </div>
-<div id="outline-container-orge3c115f" class="outline-3">
-<h3 id="orge3c115f">Workflow</h3>
-<div class="outline-text-3" id="text-orge3c115f">
+<div id="outline-container-org978c027" class="outline-3">
+<h3 id="org978c027">Workflow</h3>
+<div class="outline-text-3" id="text-org978c027">
 <p>
 You write all the program logic for some abstraction in a single procedure (function) where it contains multiple other smaller procedures to control the namespace. At the end of this pile of code you run C-x C-e and just evaluate that code by itself in the REPL and hand test everything. Good testing will be the standard edge cases, all the cond branches, and property-based testing making sure the behavior of your procedure conforms to whatever properties you've identified and we'll try some of that here.
 </p>
@@ -428,7 +425,7 @@ By doing this you 'rapidly prototype' and I've used scheme/common lisp in the pa
 <p>
 If you get something similar:
 </p>
-<pre class="example" id="orgc3fc0d7">
+<pre class="example" id="org9819b6f">
 ;Unbound variable: *2
 ;To continue, call RESTART with an option number:
 ; (RESTART 3) =&gt; Specify a value to use instead of *2.
@@ -444,9 +441,9 @@ Then typing (restart 1) will return to the REPL and you can check your code agai
 The bulk of errors will be parens problems in the beginning but it's how you learn and after a few of them you're much more careful about code and what scope it's in. 
 </p>
 </div>
-<div id="outline-container-org9e63de8" class="outline-4">
-<h4 id="org9e63de8">Edwin demo in Lecture 1</h4>
-<div class="outline-text-4" id="text-org9e63de8">
+<div id="outline-container-orgad24346" class="outline-4">
+<h4 id="orgad24346">Edwin demo in Lecture 1</h4>
+<div class="outline-text-4" id="text-orgad24346">
 <p>
 First <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA">lecture</a> from the 1986 series if you want to follow him with edwin like @35:40 in the video:
 </p>
@@ -462,18 +459,18 @@ First <a href="https://www.youtube.com/watch?v=-J_xL4IGhJA">lecture</a> from the
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbd74c70" class="outline-4">
-<h4 id="orgbd74c70">Run the tutorial!</h4>
-<div class="outline-text-4" id="text-orgbd74c70">
+<div id="outline-container-orge4f5eb5" class="outline-4">
+<h4 id="orge4f5eb5">Run the tutorial!</h4>
+<div class="outline-text-4" id="text-orge4f5eb5">
 <p>
 Hold Ctrl-h then type t to start the tutorial so you understand what 'point' means (the location of the current cursor) and all the cut + paste commands.
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org919c941" class="outline-3">
-<h3 id="org919c941">SICP 1.x</h3>
-<div class="outline-text-3" id="text-org919c941">
+<div id="outline-container-org07b860e" class="outline-3">
+<h3 id="org07b860e">SICP 1.x</h3>
+<div class="outline-text-3" id="text-org07b860e">
 <p>
 I would not read these early chapters very fast as it builds up showing the various abstractions in incremental levels that will be needed for later chapters.
 </p>
@@ -483,7 +480,7 @@ A computational process I would interpret as a running program or the act of com
 </p>
 
 <p>
-Write yourself some notes. These chapters tell us everything is an expression and every expression has a value. Procedures themselves are a value. A sequence of expressions within parens is a combination where the operator is applied to the values of the expressions. The operator can be a simple procedure or a compound very complex procedure. These complex procedures can be named so we can refer to their results. The environment (scope) is the range of significance that a name has where some names are globally accessible and others only locally within procedures. 
+These chapters tell us everything is an expression and every expression has a value. Procedures themselves are a value. A sequence of expressions within parens is a combination where the operator is applied to the values of the expressions. The operator can be a simple procedure or a compound very complex procedure. These complex procedures can be named so we can refer to their results. The environment (scope) is the range of significance that a name binding has where some names are globally accessible and others only locally within procedures. 
 </p>
 
 <p>
@@ -508,7 +505,7 @@ In order to evaluate an expression it has to evaluate the most nested subexpress
 <p>
 Ex 1.2 is an example of an impossible to read figure. Use the <a href="http://libgen.is/book/index.php?md5=2E2D076C195F245EED60A5D3B00BE993">pdf</a>.
 </p>
-<pre class="example" id="orgd148886">
+<pre class="example" id="orgc7f4ac7">
 (/ (+ 5 4 (- 2 (- 3 (+ 6 (/ 4 5)))))
    (* 3 (- 6 2) (- 2 7)))
 </pre>
@@ -516,7 +513,7 @@ Ex 1.2 is an example of an impossible to read figure. Use the <a href="http://li
 <p>
 Ex 1.3 simple (cond (and ())) you can write your own test cases/examples too:
 </p>
-<pre class="example" id="org97c8ab8">
+<pre class="example" id="orgfe95df4">
 (= (three-square-sum 1 2 3) (+ (* 2 2) (* 3 3))
 (= (three-square-sum 3 1 2) 13)
 (= (three-square-sum 3 2 1) 13)
@@ -540,7 +537,7 @@ Ex 1.6 new-if is a regular procedure not a special form so it's input (all the s
 Ex 1.7 try examples: 
 </p>
 
-<pre class="example" id="org9ddb415">
+<pre class="example" id="org71a8d9c">
 1 ]=&gt; (sqrt 0.0009)
 ;Value: .04030062264654547
 
@@ -552,7 +549,7 @@ Ex 1.7 try examples:
 Subtracting the square of the guess from the radicand isn't precise enough for small numbers and very large numbers clearly they never meet that precision or it takes too long to do so. If we ratio the change in guess with the existing guess, the closer the guess is the closer the ratio approaches 1 so we can adjust our program to check for this by subtracting that ratio from 1 to see if the two guesses are within epsilon (0.001) of each other.
 </p>
 
-<pre class="example" id="org5e0e961">
+<pre class="example" id="org0d774eb">
 (define (good-enough? guess x)
   (&lt; (abs(- 1 (/ (improve guess x) guess))) 0.001))
 </pre>
@@ -565,7 +562,7 @@ Now gigantic square roots eval immediately and tiny square roots are close enoug
 Ex. 1.8 The cube root of 8 is 2 or 2 * 2 * 2. Plugging that into the formula: (8/4 + 4)/3 or 6/3 = 2. All I did was change improve procedure and delete average procedure since it wasn't needed anymore:
 </p>
 
-<pre class="example" id="orgdec8708">
+<pre class="example" id="org63ccabd">
 (define (improve guess x)
   (/ (+ (/ x (* guess guess)) (* 2 guess)) 3))
 </pre>
@@ -575,14 +572,14 @@ Ex. 1.8 The cube root of 8 is 2 or 2 * 2 * 2. Plugging that into the formula: (8
 </p>
 </div>
 </div>
-<div id="outline-container-org2e72e8f" class="outline-3">
-<h3 id="org2e72e8f">SICP 1.2.1</h3>
-<div class="outline-text-3" id="text-org2e72e8f">
+<div id="outline-container-orge4f9818" class="outline-3">
+<h3 id="orge4f9818">SICP 1.2.1</h3>
+<div class="outline-text-3" id="text-orge4f9818">
 <p>
 I rewrote fact-iter to instead be a function nested inside another function, with a 'trampoline' meaning execution falls to the bottom of the function hitting (f 1 n) and bounces back calling f(). A factorial is a product of every number up to the nth factorial so 3! is 1x2x3. 
 </p>
 
-<pre class="example" id="orgcf7810f">
+<pre class="example" id="org6b73179">
 (define (factorial n)
   (define (f total counter)
     (if (&lt; counter 2)
@@ -596,21 +593,21 @@ I rewrote fact-iter to instead be a function nested inside another function, wit
 </pre>
 
 <p>
-The difference in the book between the delayed chain of operations and the iterated version is called re-entry. The delayed chain has to re-enter the same function before returning a value so must keep all that accounting of state somewhere which we will eventually learn is a stack frame. 
+The difference in the book between the delayed chain of operations and the iterated version is called re-entry. The delayed chain has to re-enter the same function before returning a value so must keep all that accounting of state somewhere which we will eventually learn is a stack frame or worse a heap which is main memory being allocated that is slow to access. 
 </p>
 
 <p>
 Ex 1.9 addition is defined as a function that uses <i>a</i> as a counter and increments <i>b</i> everytime there is still an <i>a</i> left until <i>a</i> = 0. The first function (inc (function call)) is going to return a chain of increments until <i>a</i> = 0 then all delayed increment operations will be done. 
 </p>
 </div>
-<div id="outline-container-orgdad84a3" class="outline-4">
-<h4 id="orgdad84a3">Ex 1.10</h4>
-<div class="outline-text-4" id="text-orgdad84a3">
+<div id="outline-container-org9ed3652" class="outline-4">
+<h4 id="org9ed3652">Ex 1.10</h4>
+<div class="outline-text-4" id="text-org9ed3652">
 <p>
 I assume 'concise math definitions' means turn (* 5 n n) into 5n<sup>2</sup> and if you plug in some values to f then f(n) = 2y. If you are using edwin you can run the stepper see the <a href="https://www.gnu.org/software/mit-scheme/documentation/stable/mit-scheme-user.pdf">manual</a> for mit-scheme. Otherwise hand step:
 </p>
 
-<pre class="example" id="org471cbb4">
+<pre class="example" id="org53cfdd4">
 (define (A x y)
   (cond ((= y 0) 0)
         ((= x 0) (* 2 y))
@@ -654,9 +651,9 @@ G seems to produce 2<sup>n</sup> while H generates sequence 2, 4, 16, 65536&#x20
 </div>
 </div>
 </div>
-<div id="outline-container-org771fa71" class="outline-3">
-<h3 id="org771fa71">SICP 1.2.2</h3>
-<div class="outline-text-3" id="text-org771fa71">
+<div id="outline-container-orgadd550a" class="outline-3">
+<h3 id="orgadd550a">SICP 1.2.2</h3>
+<div class="outline-text-3" id="text-orgadd550a">
 <p>
 Phi or \(\varphi\) is a constant like e and there's many articles and videos on <a href="https://www.goldennumber.net/math/">Phi</a>. In case it wasn't clear in the book the iterative algorithm comes from the observation that 0, 1, 1, 2, 3, 5.. the next in the sequence is the sum of the previous 2 numbers.   
 </p>
@@ -679,14 +676,14 @@ Hand step the count-change procedure with only 2 coins and amount 1:
 The computations are delayed as (+) needs two arguments so recursion is unrolled fully then evaluation can begin once it stops with 0 or 1. 
 </p>
 </div>
-<div id="outline-container-orgf3ec961" class="outline-4">
-<h4 id="orgf3ec961">Ex 1.11</h4>
-<div class="outline-text-4" id="text-orgf3ec961">
+<div id="outline-container-org91528d8" class="outline-4">
+<h4 id="org91528d8">Ex 1.11</h4>
+<div class="outline-text-4" id="text-org91528d8">
 <p>
 Write examples 1, 2, 4, 11, 25, 59.. enter it into <a href="https://oeis.org/A100550">OEIS</a> and there's actually a generating function solution a physicist figured out however the assignment wants us to create an iterable procedure. You can use the slower recursive procedure we learned to test your iterative one. I took eqv? from the mit-scheme reference manual.
 </p>
 
-<pre class="example" id="org6e69aa6">
+<pre class="example" id="orge9f1099">
 (define (f n)
   (define (f-iter n1 n2 n3 counter)
     (cond ((&lt; n 3) n)
@@ -710,14 +707,14 @@ Write examples 1, 2, 4, 11, 25, 59.. enter it into <a href="https://oeis.org/A10
 </pre>
 </div>
 </div>
-<div id="outline-container-org17108ea" class="outline-4">
-<h4 id="org17108ea">Ex 1.12</h4>
-<div class="outline-text-4" id="text-org17108ea">
+<div id="outline-container-orgd5eab69" class="outline-4">
+<h4 id="orgd5eab69">Ex 1.12</h4>
+<div class="outline-text-4" id="text-orgd5eab69">
 <p>
 Pascal's triangle or array is explained <a href="https://www.youtube.com/watch?v=h0Woqc_5qUE%20">here</a> as the number of paths you can take to get to that number in the array or the number of coefficients in (a + b)<sup>n</sup>
 </p>
 
-<pre class="example" id="org80fea6a">
+<pre class="example" id="org0396758">
 (define (pascal row col)
   (cond ((= row 0) 1)
 	((&gt; col row) 0)
@@ -735,7 +732,7 @@ For <a href="https://en.wikipedia.org/wiki/Pascal%27s_triangle#/media/File:Sierp
 You can property test your program by noticing each element in a row of Pascal's array sums to \(2^{(row)}\): 
 </p>
 
-<pre class="example" id="org1a669db">
+<pre class="example" id="orgeb061bf">
 (define (pascal row col)
   (cond ((= row 0) 1)
 	((&gt; col row) 0)
@@ -757,14 +754,14 @@ You can property test your program by noticing each element in a row of Pascal's
 </pre>
 </div>
 </div>
-<div id="outline-container-orga34644f" class="outline-4">
-<h4 id="orga34644f">Ex 1.13</h4>
-<div class="outline-text-4" id="text-orga34644f">
+<div id="outline-container-org701086d" class="outline-4">
+<h4 id="org701086d">Ex 1.13</h4>
+<div class="outline-text-4" id="text-org701086d">
 <p>
 Closest integer means a number like -1, 0, 1, 2, 3.. not a decimal/rational. Try some examples in scheme:
 </p>
 
-<pre class="example" id="org8f3cc63">
+<pre class="example" id="orgf9e772d">
 (define (fib n)
   (cond ((= n 0) 0)
         ((= n 1) 1)
@@ -834,9 +831,9 @@ You could keep following their solution or take advantage of the fact that phi<s
 </div>
 </div>
 </div>
-<div id="outline-container-orgbbc2598" class="outline-3">
-<h3 id="orgbbc2598">SICP 1.2.3</h3>
-<div class="outline-text-3" id="text-orgbbc2598">
+<div id="outline-container-org7a63cc8" class="outline-3">
+<h3 id="org7a63cc8">SICP 1.2.3</h3>
+<div class="outline-text-3" id="text-org7a63cc8">
 <p>
 Watch the <a href="https://www.youtube.com/watch?v=V_7mmwpgJHU">lecture</a> @17:09 where he explains what time and space means though the whole lecture is worth watching. Time is the amount of steps that are evaluated and space is the amount of data needing to be stored. The numbers 16 and 8 differ by a constant factor of 2 and by a constant factor of 8 but as he says in this analysis we don't care what the constant is just that it is a constant and not changing with the input. Try the iterative procedure in the lecture that uses '1+' and '-1+' both built-in increment/decrement functions. 
 </p>
@@ -862,11 +859,11 @@ In the book the definition for \(\theta(f(n))\) is \(k_{1}f(n) \le R(n) \le k_{2
 </ul>
 
 <p>
-If R(n) = n100 meaning for every input 100 steps are processed, or n100 steps, then R(n) is within a constant factor of f(n) = n and fits the big-theta definition in the book cf(n) &lt;= n100 &lt;= kf(n) because both c and k can be chosen so that inequality holds. R(n) is in \(\theta(n)\) and belongs to the set of all functions f(n) = n or linear functions that perform at least linear work and at most linear work.
+If R(n) = n100 meaning for every input 100 steps are processed, or n100 steps meaning every input is multiplied (scaled) by 100, then R(n) is within a constant factor of f(n) = n and fits the big-theta definition in the book cf(n) &lt;= n100 &lt;= kf(n) because both c and k can be chosen as constants bigger than 100 so that inequality holds. R(n) is in \(\theta(n)\) and belongs to the set of all functions f(n) = n or linear functions that perform at least linear work and at most linear work.
 </p>
 
 <p>
-Big-O is an upper bound only. If R(n) is in O(n) then it is in the set of all functions bounded by the set of all linear functions. So far we are only looking at the computational process meaning the exact amount of steps generated and the storage needed to store the steps in memory. 
+Big-O is an upper bound only. If R(n) is in O(n) where 'n' is linear then it is in the set of all functions bounded by the set of all linear functions. Really this is a convex set where everything is closed under addition so if you add two linear functions in this set you get another linear function. So far we are only looking at the computational process meaning the exact amount of steps generated and the storage needed to store the steps in memory. 
 </p>
 
 <p>
@@ -902,17 +899,25 @@ Watch <a href="https://youtu.be/_gKb855_3bk?si=IOQF3DAvcbRfCHrB">this</a> to lea
 </p>
 
 <p>
-The formal definition of big-O and big-theta is that there exists some specific input n<sub>0</sub> where for every input n larger than n<sub>0</sub> the constants will always hold so you don't have to worry about tiny edge cases where inputs are small so long as the constant(s) hold eventually for all future inputs. 
+The formal definition of big-O and big-theta is that there exists some specific input n<sub>0</sub> where for every input n larger than n<sub>0</sub> the constants will always hold so you don't have to worry about tiny edge cases where inputs are small so long as the constant(s) hold eventually for all future inputs.
 </p>
 </div>
-<div id="outline-container-org0448bdd" class="outline-4">
-<h4 id="org0448bdd">Ex 1.14</h4>
-<div class="outline-text-4" id="text-org0448bdd">
+</div>
+<div id="outline-container-orgf326e9e" class="outline-3">
+<h3 id="orgf326e9e">Logs</h3>
+<div class="outline-text-3" id="text-orgf326e9e">
+<p>
+Logarithms area linearization of multiplication because x * x is x<sup>2</sup> but log(x) * log(x) is the product rule of logs and (surprise) log(x) + log(x) meaning linear meaning contained in a closed set. 
+</p>
+</div>
+<div id="outline-container-org7ce9aef" class="outline-4">
+<h4 id="org7ce9aef">Ex 1.14</h4>
+<div class="outline-text-4" id="text-org7ce9aef">
 <p>
 There is a nice graphic <a href="https://sicp-solutions.net/post/sicp-solution-exercise-1-14/">here</a> showing the full (cc 11 5) tree. He used (display) to generate the data to plug into graphviz and we can do the same while adjusting the procedure to count the number of calls or nodes in the process tree. Zero out the cond then in the else add 2 for 2 calls to cc:
 </p>
 
-<pre class="example" id="org54fdae1">
+<pre class="example" id="org9fdb38b">
 (define (count-nodes amount)
   (cc amount 5))
 (define (cc amount kinds-of-coins)
@@ -947,7 +952,7 @@ There is a nice graphic <a href="https://sicp-solutions.net/post/sicp-solution-e
 We can do the same for the fib function and compare the result to the tree in the book (14 nodes not including the root) 
 </p>
 
-<pre class="example" id="org9d230eb">
+<pre class="example" id="org86eb090">
 (define (fib-nodes n)
   (cond ((= n 0) 0)
         ((= n 1) 0)
@@ -962,7 +967,7 @@ We can do the same for the fib function and compare the result to the tree in th
 We can see count-change process steps are much less than fib:
 </p>
 
-<pre class="example" id="org4593a17">
+<pre class="example" id="orgad0cc1d">
 1 ]=&gt; (fib-nodes 20)
 ;Value: 21890
 
@@ -1038,14 +1043,14 @@ You can see for up to 900 inputs it's still bounded by x<sup>3</sup> but if you 
 </p>
 </div>
 </div>
-<div id="outline-container-org3b8959f" class="outline-4">
-<h4 id="org3b8959f">Ex 1.15</h4>
-<div class="outline-text-4" id="text-org3b8959f">
+<div id="outline-container-org1e4e26c" class="outline-4">
+<h4 id="org1e4e26c">Ex 1.15</h4>
+<div class="outline-text-4" id="text-org1e4e26c">
 <p>
 Build another step counter
 </p>
 
-<pre class="example" id="org91c18fd">
+<pre class="example" id="org9cf8068">
 (define (count c angle)
   (display c) (display " ") (display angle) (newline)
   (if (not (&gt; (abs angle) 0.1))
@@ -1076,18 +1081,18 @@ The sine function calls (p (p (p (p (p 0.05144))))) and once the recursion stops
 </div>
 </div>
 </div>
-<div id="outline-container-org4ce5c73" class="outline-3">
-<h3 id="org4ce5c73">SICP 1.2.4</h3>
-<div class="outline-text-3" id="text-org4ce5c73">
+<div id="outline-container-org453261e" class="outline-3">
+<h3 id="org453261e">SICP 1.2.4</h3>
+<div class="outline-text-3" id="text-org453261e">
 </div>
-<div id="outline-container-org97abf85" class="outline-4">
-<h4 id="org97abf85">Ex 1.16</h4>
-<div class="outline-text-4" id="text-org97abf85">
+<div id="outline-container-org0c7b04a" class="outline-4">
+<h4 id="org0c7b04a">Ex 1.16</h4>
+<div class="outline-text-4" id="text-org0c7b04a">
 <p>
 The book states the invariant here is ab<sup>n</sup> meaning it's value should not change each time we iterate/loop (change state). The hint/observation is a(b<sup>2</sup>)<sup>n/2</sup> is always going to be ab<sup>n</sup> since 2n/2 is n and that is our even clause in the cond. The else clause or not even is bb<sup>n-1</sup> and abb<sup>n-1</sup> is of course ab<sup>n</sup> too. I wrote some tests here but this is Lisp at anytime you can manually enter tests into the REPL. 
 </p>
 
-<pre class="example" id="org0c77062">
+<pre class="example" id="org1f8df61">
 (define (even? n)
   (= (remainder n 2) 0))
 
@@ -1114,14 +1119,14 @@ The book states the invariant here is ab<sup>n</sup> meaning it's value should n
 </pre>
 </div>
 </div>
-<div id="outline-container-org0cceb65" class="outline-4">
-<h4 id="org0cceb65">Ex 1.17</h4>
-<div class="outline-text-4" id="text-org0cceb65">
+<div id="outline-container-org90439e4" class="outline-4">
+<h4 id="org90439e4">Ex 1.17</h4>
+<div class="outline-text-4" id="text-org90439e4">
 <p>
 Try examples, ab is b amount of times a is added to itself so 3 x 4 is 4 groups of 3 added or (+ 3 3 3 3) or 4 addition steps. How would double/half help us here? Applying the even test to b: (+ (double 3) (double 3)) is (+ 6 6) or 2 steps and lg(4) is 2. An odd example is 3 x 5 or (+ 3 (double 3) (double 3)) and that's our procedure. Whenever we can halve the product b we double a, if we can't we add whatever a is and reduce b by 1. 
 </p>
 
-<pre class="example" id="orgf67ae40">
+<pre class="example" id="orge9dc351">
 (define (even? n)
   (= (remainder n 2) 0))
 
@@ -1141,7 +1146,7 @@ Try examples, ab is b amount of times a is added to itself so 3 x 4 is 4 groups 
 We can count the number of arithmetic steps by altering our procedure then check it against log (base e) a built-in procedure to make sure our number of steps are logarithmic. The book so far is only concerned with the actual steps for arithmetic they aren't concerned with what is the cost of calling halve and double so I assume those are constant step operations thus ignored:
 </p>
 
-<pre class="example" id="org676be84">
+<pre class="example" id="orgb0fdf34">
 (define (* a b)
   (cond ((= b 0) 0)
 	((even? b) (* (double a) (halve b)))
@@ -1158,9 +1163,9 @@ We can count the number of arithmetic steps by altering our procedure then check
 </pre>
 </div>
 </div>
-<div id="outline-container-org320160c" class="outline-4">
-<h4 id="org320160c">Ex 1.19</h4>
-<div class="outline-text-4" id="text-org320160c">
+<div id="outline-container-orgf284aec" class="outline-4">
+<h4 id="orgf284aec">Ex 1.19</h4>
+<div class="outline-text-4" id="text-orgf284aec">
 <p>
 Apply the first state change a &lt;- bq + aq + ap and b &lt;- bp + aq
 </p>
@@ -1206,9 +1211,9 @@ I only know this from <a href="https://learnaifromscratch.github.io/taocp.html">
 </div>
 </div>
 </div>
-<div id="outline-container-org892a3d8" class="outline-3">
-<h3 id="org892a3d8">SICP 1.2.5</h3>
-<div class="outline-text-3" id="text-org892a3d8">
+<div id="outline-container-orgdf2017b" class="outline-3">
+<h3 id="orgdf2017b">SICP 1.2.5</h3>
+<div class="outline-text-3" id="text-orgdf2017b">
 <p>
 This is 'integer division' or mod so the remainder 6 in GCD(206,40) is 200 with 6 remaining or 206 mod 40. 
 </p>
@@ -1230,10 +1235,10 @@ Ex. 1.20 chapter 4 extensively covers this. Applicative-order all parameters are
 </p>
 </div>
 </div>
-<div id="outline-container-org55d64c0" class="outline-3">
-<h3 id="org55d64c0">SICP 1.2.6</h3>
-<div class="outline-text-3" id="text-org55d64c0">
-<pre class="example" id="orgb0156dd">
+<div id="outline-container-orgbcad829" class="outline-3">
+<h3 id="orgbcad829">SICP 1.2.6</h3>
+<div class="outline-text-3" id="text-orgbcad829">
+<pre class="example" id="org9fc84b6">
 (define (smallest-divisor n)
   (find-divisor n 2))
 (define (find-divisor n test-divisor)
@@ -1270,14 +1275,14 @@ Ex. 1.20 chapter 4 extensively covers this. Applicative-order all parameters are
 ;Value: #t
 </pre>
 </div>
-<div id="outline-container-orgfa2e7b5" class="outline-4">
-<h4 id="orgfa2e7b5">Ex 1.22</h4>
-<div class="outline-text-4" id="text-orgfa2e7b5">
+<div id="outline-container-orgcae0a8c" class="outline-4">
+<h4 id="orgcae0a8c">Ex 1.22</h4>
+<div class="outline-text-4" id="text-orgcae0a8c">
 <p>
 Search-for-primes, the modern x86 or ARM64 desktop/laptop can execute ~100m operations per second and the interpreter will be slower but still it's going to be at least tens of millions per second. There is no point testing the times unless you start at enormous inputs. 
 </p>
 
-<pre class="example" id="org22f2fd7">
+<pre class="example" id="orgcfe6dcb">
 1 ]=&gt;
 Here are the first 3 primes from 1000000000000 to 10000000000000
 Prime 1000000000039 took this long to find: 1.2100000000000009
@@ -1296,14 +1301,14 @@ Adding a factor of 10 increases runtime by roughly 3x which is the sqrt of 10.
 </p>
 </div>
 </div>
-<div id="outline-container-org9fa6ce8" class="outline-4">
-<h4 id="org9fa6ce8">Ex 1.23</h4>
-<div class="outline-text-4" id="text-org9fa6ce8">
+<div id="outline-container-orgb13309d" class="outline-4">
+<h4 id="orgb13309d">Ex 1.23</h4>
+<div class="outline-text-4" id="text-orgb13309d">
 <p>
 After you discover that the repeated and needless testing of even numbers with an if predicate slows the process down try the following:
 </p>
 
-<pre class="example" id="orgabbc598">
+<pre class="example" id="orgf5d7330">
 (define (bytwo? n)
   (divides? n 2))
 
@@ -1323,17 +1328,17 @@ Testing the same trillion large input I get a runtime ratio on average of 1.21/.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfab8bbd" class="outline-4">
-<h4 id="orgfab8bbd">Ex 1.24</h4>
-<div class="outline-text-4" id="text-orgfab8bbd">
+<div id="outline-container-org9a6dce2" class="outline-4">
+<h4 id="org9a6dce2">Ex 1.24</h4>
+<div class="outline-text-4" id="text-org9a6dce2">
 <p>
 Impossible to test on modern machines because CPUs do so much magic with optimizing constant ops since the 1980s no matter what large input you won't see an O(log n) process. In the book they claim the random sample of just 2 choices is better than a 3 out of 4 chance that n is prime so 1 - (1/2)<sup>2</sup> is 0.75 and in Sussman's MIT course <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/assignments.html">Assignment 0</a> Diffie-Helman is the same problem where he recommends minimum 20 random values be tested so 1 - (1/2)<sup>20</sup> or 0.9999.. but even with 50 tests the runtime is still constant on my machine or O(1).
 </p>
 </div>
 </div>
-<div id="outline-container-org05a0ec2" class="outline-4">
-<h4 id="org05a0ec2">Misc exercises</h4>
-<div class="outline-text-4" id="text-org05a0ec2">
+<div id="outline-container-org619255d" class="outline-4">
+<h4 id="org619255d">Misc exercises</h4>
+<div class="outline-text-4" id="text-org619255d">
 <p>
 Ex 1.25 The 'A lisp hacker' solution the call to fast-expt will keep on going squaring gigantic numbers until it returns the square whereas expmod every loop calls remainder with m on delayed computations so when they get to the delayed squaring ops they are small. If you hand evaluate expmod for 3<sup>7</sup> modulo 7 I think the biggest square in all the returns was 36. 
 </p>
@@ -1352,16 +1357,16 @@ If you enjoy the strange world of number theory we'll be doing more of it when w
 </div>
 </div>
 </div>
-<div id="outline-container-org1fc4ab6" class="outline-3">
-<h3 id="org1fc4ab6">SICP 1.3.1</h3>
-<div class="outline-text-3" id="text-org1fc4ab6">
+<div id="outline-container-orga20e4d6" class="outline-3">
+<h3 id="orga20e4d6">SICP 1.3.1</h3>
+<div class="outline-text-3" id="text-orga20e4d6">
 <p>
 The integrals in this chapter aren't used only the numerical approximations which we are given full formulas for are so if you've never taken calculus it won't matter.
 </p>
 </div>
-<div id="outline-container-org889486f" class="outline-4">
-<h4 id="org889486f">Ex 1.29</h4>
-<div class="outline-text-4" id="text-org889486f">
+<div id="outline-container-orgcaffd00" class="outline-4">
+<h4 id="orgcaffd00">Ex 1.29</h4>
+<div class="outline-text-4" id="text-orgcaffd00">
 <p>
 The Simpson's rule is explained <a href="https://www.intmath.com/integration/6-simpsons-rule.php">here</a> (click on show answer) 
 </p>
@@ -1370,7 +1375,7 @@ The Simpson's rule is explained <a href="https://www.intmath.com/integration/6-s
 We're asked to define a procedure that takes arguments f, a, b, n where f is a function to integrate, a and b are the integral ranges and n is a precision number.
 </p>
 
-<pre class="example" id="org245bcaf">
+<pre class="example" id="org0aa7694">
 (define (sum term a next b)
   (if (&gt; a b)
       0
@@ -1402,10 +1407,10 @@ Exercise 1.30 to 1.33 are standard programming introducing the concept of fold/r
 </p>
 </div>
 </div>
-<div id="outline-container-org70f5646" class="outline-4">
-<h4 id="org70f5646">Ex. 1.34</h4>
-<div class="outline-text-4" id="text-org70f5646">
-<pre class="example" id="org43d6474">
+<div id="outline-container-org96d0993" class="outline-4">
+<h4 id="org96d0993">Ex. 1.34</h4>
+<div class="outline-text-4" id="text-org96d0993">
+<pre class="example" id="org6aa4a23">
 (define (f g) (g 2))
 </pre>
 
@@ -1420,9 +1425,9 @@ TODO
 </div>
 </div>
 </div>
-<div id="outline-container-orgbb2024c" class="outline-2">
-<h2 id="orgbb2024c">SDF 0</h2>
-<div class="outline-text-2" id="text-orgbb2024c">
+<div id="outline-container-orge51ff2c" class="outline-2">
+<h2 id="orge51ff2c">SDF 0</h2>
+<div class="outline-text-2" id="text-orge51ff2c">
 <p>
 Now that we've finished Chapter 1 we can do the first pset from Sussman's 2024 <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/index.html">course</a> <i>Adventures in Advanced Symbolic Programming</i> and latest book <i>Software Design for Flexibiliy</i> (SDF). Let's try <a href="https://groups.csail.mit.edu/mac/users/gjs/6.945/assignments.html">Assignment 0</a> Diffie-Helman it's only prereq is SICP Chapter 1. TODO
 </p>
